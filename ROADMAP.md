@@ -4,6 +4,8 @@ A step-by-step plan for building the API described in [`SPEC.md`](SPEC.md) while
 development from scratch. Each module introduces 2–3 new concepts and ends with something that runs and can be
 committed.
 
+Study notes for each module (theory, task, questions and answers) are in [`learning/`](learning).
+
 > **Note:** this project uses **Spring Boot 4**. Most tutorials online are still for Boot 3. The differences are small
 > (some starter names, Jackson 3), but if something from a tutorial doesn't work, check the version first.
 
@@ -11,7 +13,7 @@ committed.
 
 ## Phase 0: Spring fundamentals
 
-### - [ ] M1. How Spring works + first endpoint
+### - [x] M1. How Spring works + first endpoint
 - **Learn:** what `@SpringBootApplication` does, the IoC container, beans, dependency injection (like Hilt/Koin, except
   here everything is DI), Gradle starters, `application.properties`.
 - **Build:** add the web starter and create a `GET /hello` endpoint that returns JSON. Run it and test it with `curl` or
