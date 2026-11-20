@@ -32,7 +32,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
 
 ## Phase 1: Database
 
-### - [ ] M4. PostgreSQL in Docker + configuration
+### - [x] M4. PostgreSQL in Docker + configuration
 - **Learn:** `docker compose` (database only for now), datasource properties, environment variables (`DB_URL`, …),
   profiles (`dev`).
 - **Build:** start Postgres and connect the application to it.
