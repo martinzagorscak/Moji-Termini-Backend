@@ -19,13 +19,13 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
 - **Build:** add the web starter and create a `GET /hello` endpoint that returns JSON. Run it and test it with `curl` or
   the IntelliJ HTTP Client.
 
-### - [ ] M2. REST controllers and DTOs
+### - [x] M2. REST controllers and DTOs
 - **Learn:** `@RestController`, `@GetMapping`, `@PathVariable`, `@RequestParam`, `ResponseEntity`, status codes, how
   Jackson turns Kotlin classes into JSON.
 - **Build:** `GET /api/v1/doctors` and `GET /api/v1/doctors/{id}` with a **hardcoded** list of doctors, in the exact JSON
   shape from the spec.
 
-### - [ ] M3. Layers and package-by-feature
+### - [x] M3. Layers and package-by-feature
 - **Learn:** controller → service → repository, constructor injection, `@Service`, why controllers contain no logic.
 - **Build:** a `doctor/` package with a controller, a service and an in-memory "repository". An unknown doctor throws an
   exception (a crude 500 for now, fixed in M11).

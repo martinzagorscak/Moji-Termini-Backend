@@ -22,6 +22,12 @@ GET http://localhost:8080/api/v1/doctors/1/slots
 ### Free slots of unknown doctor → 404
 GET http://localhost:8080/api/v1/doctors/999/slots
 
+### Inactive doctor → 404
+GET http://localhost:8080/api/v1/doctors/4
+
+### Free slots of inactive doctor → 404
+GET http://localhost:8080/api/v1/doctors/4/slots
+
 ### Invalid id → 400 (Spring default error format)
 GET http://localhost:8080/api/v1/doctors/abc
 
