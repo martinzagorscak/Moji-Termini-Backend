@@ -37,7 +37,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
   profiles (`dev`).
 - **Build:** start Postgres and connect the application to it.
 
-### - [ ] M5. Flyway migrations
+### - [x] M5. Flyway migrations
 - **Learn:** why Flyway owns the schema and Hibernate doesn't, versioned migrations, `ddl-auto=validate`.
 - **Build:** `V1__init.sql` with the `clinic`, `doctor` and `slot` tables from the spec. The remaining tables come later
   as new migrations (V2, V3, …), just like in a real project.
