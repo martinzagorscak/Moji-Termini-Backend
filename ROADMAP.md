@@ -42,7 +42,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
 - **Build:** `V1__init.sql` with the `clinic`, `doctor` and `slot` tables from the spec. The remaining tables come later
   as new migrations (V2, V3, …), just like in a real project.
 
-### - [ ] M6. JPA entities and Spring Data repositories
+### - [x] M6. JPA entities and Spring Data repositories
 - **Learn:** `@Entity`, `@ManyToOne`, lazy loading, `Instant` ↔ `TIMESTAMPTZ`, the `kotlin("plugin.jpa")` plugin, why
   entities must **not** be `data class`es, derived query methods (`findByActiveTrueOrderByNameAsc`).
 - **Build:** replace the in-memory repository with the real database. Add a simple dev seeder (`@Profile("dev")`) for

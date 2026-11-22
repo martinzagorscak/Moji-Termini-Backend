@@ -1,26 +1,29 @@
 package com.example.mojiterminibe.doctor
 
-import java.time.OffsetDateTime
+import jakarta.persistence.Entity
+import jakarta.persistence.FetchType
+import jakarta.persistence.GeneratedValue
+import jakarta.persistence.GenerationType
+import jakarta.persistence.Id
+import jakarta.persistence.JoinColumn
+import jakarta.persistence.ManyToOne
+import jakarta.persistence.Table
 
-data class Clinic(
-    val id: Long,
-    val name: String,
-    val address: String,
-)
+@Entity
+@Table(name = "doctor")
+class Doctor(
+    var name: String,
+    var specialty: String,
+    var phone: String,
+    var defaultRoom: String?,
 
-data class Doctor(
-    val id: Long,
-    val name: String,
-    val specialty: String,
-    val phone: String,
-    val defaultRoom: String?,
-    val clinic: Clinic,
-    val active: Boolean,
-    val slots: List<Slot>,
-)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "clinic_id")
+    var clinic: Clinic,
 
-data class Slot(
-    val id: Long,
-    val startsAt: OffsetDateTime,
-    val room: String?,
-)
+    var active: Boolean = true,
+) {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Long? = null
+}
