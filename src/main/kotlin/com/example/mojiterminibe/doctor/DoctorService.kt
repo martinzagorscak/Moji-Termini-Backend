@@ -3,8 +3,10 @@ package com.example.mojiterminibe.doctor
 import com.example.mojiterminibe.doctor.dto.DoctorResponse
 import com.example.mojiterminibe.doctor.dto.FreeSlotResponse
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 
 @Service
+@Transactional(readOnly = true)
 class DoctorService(
     private val doctorRepository: DoctorRepository,
     private val slotRepository: SlotRepository,
@@ -16,7 +18,12 @@ class DoctorService(
         } else {
             doctorRepository.findAllByActiveTrueAndSpecialtyIgnoreCaseOrderByNameAscIdAsc(specialty)
         }
-        return doctors.map { it.toResponse(slotsOf(it)) }
+
+        val slotsByDoctorId = slotRepository
+            .findAllByDoctorIdInOrderByStartsAtAsc(doctors.map { requireNotNull(it.id) })
+            .groupBy { it.doctor.id }
+
+        return doctors.map { it.toResponse(slotsByDoctorId[it.id].orEmpty()) }
     }
 
     fun getDoctor(id: Long): DoctorResponse {

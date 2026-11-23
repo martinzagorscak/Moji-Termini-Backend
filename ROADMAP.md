@@ -48,7 +48,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
 - **Build:** replace the in-memory repository with the real database. Add a simple dev seeder (`@Profile("dev")`) for
   test data.
 
-### - [ ] M7. Transactions, mapping and N+1
+### - [x] M7. Transactions, mapping and N+1
 - **Learn:** `@Transactional(readOnly = true)`, why entities never leave the service layer, entity → DTO mapping, the
   N+1 problem and `JOIN FETCH`, SQL logging in the `dev` profile.
 - **Build:** doctors are returned through a DTO mapper. Use the SQL log to check how many queries each request runs.
