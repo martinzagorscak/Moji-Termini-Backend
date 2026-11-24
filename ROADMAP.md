@@ -60,7 +60,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
 
 ## Phase 2: Patient and reading appointments
 
-### - [ ] M9. Patient, `/me` and first unit tests
+### - [x] M9. Patient, `/me` and first unit tests
 - **Learn:** value objects (`Oib`), JUnit 5 + AssertJ **without Spring**, masking personal data in `toString()`.
 - **Build:** the `patient` table (OIB unencrypted for now), `GET /me`, and `Oib` with checksum validation and tests. The
   patient is temporarily hardcoded behind `CurrentPatient`; security replaces it in M17.

@@ -6,6 +6,9 @@ import com.example.mojiterminibe.doctor.entity.Slot
 import com.example.mojiterminibe.doctor.repository.ClinicRepository
 import com.example.mojiterminibe.doctor.repository.DoctorRepository
 import com.example.mojiterminibe.doctor.repository.SlotRepository
+import com.example.mojiterminibe.patient.Oib
+import com.example.mojiterminibe.patient.entity.Patient
+import com.example.mojiterminibe.patient.repository.PatientRepository
 import org.slf4j.LoggerFactory
 import org.springframework.boot.CommandLineRunner
 import org.springframework.context.annotation.Profile
@@ -22,16 +25,21 @@ class DevDataSeeder(
     private val clinicRepository: ClinicRepository,
     private val doctorRepository: DoctorRepository,
     private val slotRepository: SlotRepository,
+    private val patientRepository: PatientRepository,
     private val clock: Clock,
 ) : CommandLineRunner {
 
     private val log = LoggerFactory.getLogger(javaClass)
 
     override fun run(vararg args: String) {
-        if (clinicRepository.count() > 0) {
+        // Spec: runs once, when the patient table is empty.
+        if (patientRepository.count() > 0) {
             log.info("Database already has data, skipping seed")
             return
         }
+
+        // Fake but checksum-valid OIB from the spec.
+        patientRepository.save(Patient("Ivana Horvat", Oib.of("12345678903")))
 
         val centar = clinicRepository.save(Clinic("Poliklinika Centar", "Ilica 12, Zagreb"))
         val tresnjevka = clinicRepository.save(Clinic("Poliklinika Trešnjevka", "Ozaljska 93, Zagreb"))
@@ -63,7 +71,10 @@ class DevDataSeeder(
             ),
         )
 
-        log.info("Seeded {} clinics, {} doctors, {} slots", clinicRepository.count(), doctorRepository.count(), slots.size)
+        log.info(
+            "Seeded {} patient, {} clinics, {} doctors, {} slots",
+            patientRepository.count(), clinicRepository.count(), doctorRepository.count(), slots.size,
+        )
     }
 
     private fun at(date: LocalDate, hour: Int, minute: Int): Instant =
