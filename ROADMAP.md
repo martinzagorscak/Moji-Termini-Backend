@@ -53,7 +53,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
   N+1 problem and `JOIN FETCH`, SQL logging in the `dev` profile.
 - **Build:** doctors are returned through a DTO mapper. Use the SQL log to check how many queries each request runs.
 
-### - [ ] M8. Time and free slots (R-11)
+### - [x] M8. Time and free slots (R-11)
 - **Learn:** the `Clock` bean, `Instant` vs `ZonedDateTime`, the clinic's time zone, `@Query` (JPQL or native SQL).
 - **Build:** a free-slot query with `from`/`to` parameters, `GET /doctors/{id}/slots`, `startsAt` with the clinic's
   offset.

@@ -33,3 +33,24 @@ GET http://localhost:8080/api/v1/doctors/abc
 
 ### Unknown route → 404 (Spring default error format)
 GET http://localhost:8080/api/v1/nepostoji
+
+### --- M8: date window (R-11) ---
+### Replace the dates below with dates relative to today.
+
+### Default window (today + 60 days): no past slot, no slot 70 days ahead
+GET http://localhost:8080/api/v1/doctors/1/slots
+
+### Longer window: the slot 70 days ahead appears
+GET http://localhost:8080/api/v1/doctors/1/slots?to=2027-02-12
+
+### from in the past → 400
+GET http://localhost:8080/api/v1/doctors?from=2026-11-01
+
+### Window longer than 90 days → 400
+GET http://localhost:8080/api/v1/doctors?from=2026-12-01&to=2027-03-15
+
+### to before from → 400
+GET http://localhost:8080/api/v1/doctors?from=2026-12-10&to=2026-12-05
+
+### Not a date → 400
+GET http://localhost:8080/api/v1/doctors?from=nije-datum

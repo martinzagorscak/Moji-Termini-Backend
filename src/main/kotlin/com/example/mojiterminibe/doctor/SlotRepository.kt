@@ -1,10 +1,19 @@
 package com.example.mojiterminibe.doctor
 
 import org.springframework.data.jpa.repository.JpaRepository
+import org.springframework.data.jpa.repository.Query
+import java.time.Instant
 
 interface SlotRepository : JpaRepository<Slot, Long> {
 
-    fun findAllByDoctorIdOrderByStartsAtAsc(doctorId: Long): List<Slot>
-
-    fun findAllByDoctorIdInOrderByStartsAtAsc(doctorIds: Collection<Long>): List<Slot>
+    @Query(
+        """
+    select s from Slot s
+    where s.doctor.id in :doctorIds
+      and s.startsAt > :after
+      and s.startsAt < :before
+    order by s.startsAt, s.id
+    """,
+    )
+    fun findFreeSlots(doctorIds: Collection<Long>, after: Instant, before: Instant): List<Slot>
 }

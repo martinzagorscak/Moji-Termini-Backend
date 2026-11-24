@@ -10,8 +10,11 @@ import org.slf4j.LoggerFactory
 import org.springframework.boot.CommandLineRunner
 import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Component
+import java.time.Clock
 import java.time.Instant
-import java.time.OffsetDateTime
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 
 @Component
 @Profile("dev")
@@ -19,6 +22,7 @@ class DevDataSeeder(
     private val clinicRepository: ClinicRepository,
     private val doctorRepository: DoctorRepository,
     private val slotRepository: SlotRepository,
+    private val clock: Clock,
 ) : CommandLineRunner {
 
     private val log = LoggerFactory.getLogger(javaClass)
@@ -46,18 +50,26 @@ class DevDataSeeder(
             Doctor("dr. Ivan Horvat", "Kardiologija", "01 4567 891", "Ordinacija 4", centar, active = false),
         )
 
+        // Relative to today, so the dev data never goes stale.
+        val today = LocalDate.now(clock.withZone(ZAGREB))
         val slots = slotRepository.saveAll(
             listOf(
-                Slot(babic, at("2026-12-01T08:00:00+01:00"), null),
-                Slot(babic, at("2026-12-01T08:30:00+01:00"), null),
-                Slot(babic, at("2027-06-15T09:00:00+02:00"), "Ordinacija 5"),
-                Slot(kovac, at("2026-12-02T10:00:00+01:00"), null),
-                Slot(horvat, at("2026-12-03T09:00:00+01:00"), null),
+                Slot(babic, at(today.minusDays(1), 9, 0), null),               // past: never listed
+                Slot(babic, at(today.plusDays(1), 8, 0), null),
+                Slot(babic, at(today.plusDays(1), 8, 30), null),
+                Slot(babic, at(today.plusDays(70), 9, 0), "Ordinacija 5"),     // outside the default 60-day window
+                Slot(kovac, at(today.plusDays(2), 10, 0), null),
+                Slot(horvat, at(today.plusDays(3), 9, 0), null),               // inactive doctor
             ),
         )
 
         log.info("Seeded {} clinics, {} doctors, {} slots", clinicRepository.count(), doctorRepository.count(), slots.size)
     }
 
-    private fun at(dateTime: String): Instant = OffsetDateTime.parse(dateTime).toInstant()
+    private fun at(date: LocalDate, hour: Int, minute: Int): Instant =
+        date.atTime(LocalTime.of(hour, minute)).atZone(ZAGREB).toInstant()
+
+    companion object {
+        private val ZAGREB: ZoneId = ZoneId.of("Europe/Zagreb")
+    }
 }
