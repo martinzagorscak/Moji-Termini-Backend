@@ -1,11 +1,11 @@
 package com.example.mojiterminibe.config
 
-import com.example.mojiterminibe.doctor.Clinic
-import com.example.mojiterminibe.doctor.ClinicRepository
-import com.example.mojiterminibe.doctor.Doctor
-import com.example.mojiterminibe.doctor.DoctorRepository
-import com.example.mojiterminibe.doctor.Slot
-import com.example.mojiterminibe.doctor.SlotRepository
+import com.example.mojiterminibe.doctor.entity.Clinic
+import com.example.mojiterminibe.doctor.entity.Doctor
+import com.example.mojiterminibe.doctor.entity.Slot
+import com.example.mojiterminibe.doctor.repository.ClinicRepository
+import com.example.mojiterminibe.doctor.repository.DoctorRepository
+import com.example.mojiterminibe.doctor.repository.SlotRepository
 import org.slf4j.LoggerFactory
 import org.springframework.boot.CommandLineRunner
 import org.springframework.context.annotation.Profile

@@ -2,6 +2,11 @@ package com.example.mojiterminibe.doctor
 
 import com.example.mojiterminibe.doctor.dto.DoctorResponse
 import com.example.mojiterminibe.doctor.dto.FreeSlotResponse
+import com.example.mojiterminibe.doctor.entity.Doctor
+import com.example.mojiterminibe.doctor.entity.Slot
+import com.example.mojiterminibe.doctor.exception.DoctorNotFoundException
+import com.example.mojiterminibe.doctor.repository.DoctorRepository
+import com.example.mojiterminibe.doctor.repository.SlotRepository
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.time.Clock

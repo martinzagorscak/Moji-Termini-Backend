@@ -1,5 +1,6 @@
-package com.example.mojiterminibe.doctor
+package com.example.mojiterminibe.doctor.repository
 
+import com.example.mojiterminibe.doctor.entity.Doctor
 import org.springframework.data.jpa.repository.EntityGraph
 import org.springframework.data.jpa.repository.JpaRepository
 

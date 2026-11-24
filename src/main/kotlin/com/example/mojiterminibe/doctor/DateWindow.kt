@@ -1,5 +1,6 @@
 package com.example.mojiterminibe.doctor
 
+import com.example.mojiterminibe.doctor.exception.InvalidDateWindowException
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId

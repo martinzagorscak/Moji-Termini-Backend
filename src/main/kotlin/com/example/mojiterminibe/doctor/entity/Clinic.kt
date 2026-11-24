@@ -1,4 +1,4 @@
-package com.example.mojiterminibe.doctor
+package com.example.mojiterminibe.doctor.entity
 
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue

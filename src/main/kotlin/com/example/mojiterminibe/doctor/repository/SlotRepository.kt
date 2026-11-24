@@ -1,5 +1,6 @@
-package com.example.mojiterminibe.doctor
+package com.example.mojiterminibe.doctor.repository
 
+import com.example.mojiterminibe.doctor.entity.Slot
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 import java.time.Instant

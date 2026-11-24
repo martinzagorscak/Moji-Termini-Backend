@@ -1,5 +1,8 @@
 package com.example.mojiterminibe.doctor
 
+import com.example.mojiterminibe.doctor.entity.Clinic
+import com.example.mojiterminibe.doctor.entity.Doctor
+import com.example.mojiterminibe.doctor.entity.Slot
 import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.OffsetDateTime

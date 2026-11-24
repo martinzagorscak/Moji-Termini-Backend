@@ -1,4 +1,4 @@
-package com.example.mojiterminibe.doctor
+package com.example.mojiterminibe.doctor.exception
 
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.ResponseStatus

@@ -2,6 +2,8 @@ package com.example.mojiterminibe.doctor
 
 import com.example.mojiterminibe.doctor.dto.DoctorResponse
 import com.example.mojiterminibe.doctor.dto.FreeSlotResponse
+import com.example.mojiterminibe.doctor.entity.Doctor
+import com.example.mojiterminibe.doctor.entity.Slot
 import java.time.ZoneId
 
 fun Doctor.toResponse(slots: List<Slot>) = DoctorResponse(

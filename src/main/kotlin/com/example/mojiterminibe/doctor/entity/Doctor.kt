@@ -1,4 +1,4 @@
-package com.example.mojiterminibe.doctor
+package com.example.mojiterminibe.doctor.entity
 
 import jakarta.persistence.Entity
 import jakarta.persistence.FetchType
@@ -8,17 +8,20 @@ import jakarta.persistence.Id
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
-import java.time.Instant
 
 @Entity
-@Table(name = "slot")
-class Slot(
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "doctor_id")
-    var doctor: Doctor,
+@Table(name = "doctor")
+class Doctor(
+    var name: String,
+    var specialty: String,
+    var phone: String,
+    var defaultRoom: String?,
 
-    var startsAt: Instant,
-    var room: String?,
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "clinic_id")
+    var clinic: Clinic,
+
+    var active: Boolean = true,
 ) {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
