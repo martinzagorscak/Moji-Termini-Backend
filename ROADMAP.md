@@ -65,7 +65,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
 - **Build:** the `patient` table (OIB unencrypted for now), `GET /me`, and `Oib` with checksum validation and tests. The
   patient is temporarily hardcoded behind `CurrentPatient`; security replaces it in M17.
 
-### - [ ] M10. Appointment list and details (R-07, R-08)
+### - [x] M10. Appointment list and details (R-07, R-08)
 - **Learn:** rule classes that take a `Clock`, pagination (`Pageable`/`Page`), enums as lowercase JSON, queries scoped
   to the patient (`findByIdAndPatientId`).
 - **Build:** the `appointment` table, `GET /me/appointments?scope=...`, `GET /me/appointments/{id}`, plus unit tests for

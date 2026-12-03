@@ -1,0 +1,98 @@
+package com.example.mojiterminibe.appointment
+
+import com.example.mojiterminibe.appointment.entity.AppointmentStatus.BOOKED
+import com.example.mojiterminibe.appointment.entity.AppointmentStatus.CANCELLED
+import com.example.mojiterminibe.appointment.entity.AppointmentStatus.DONE
+import org.junit.jupiter.api.Test
+import org.springframework.data.domain.Sort
+import java.time.Clock
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneOffset
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class AppointmentRulesTest {
+
+    private val now = Instant.parse("2026-11-24T10:00:00Z")
+    private val rules = AppointmentRules(Clock.fixed(now, ZoneOffset.UTC))
+
+    private val inOneHour = now.plus(Duration.ofHours(1))
+    private val oneHourAgo = now.minus(Duration.ofHours(1))
+
+    // R-07: upcoming = startsAt > now and status is not DONE
+
+    @Test
+    fun `booked appointment in the future is upcoming`() {
+        assertTrue(rules.isUpcoming(BOOKED, inOneHour))
+    }
+
+    @Test
+    fun `cancelled appointment in the future stays upcoming`() {
+        assertTrue(rules.isUpcoming(CANCELLED, inOneHour))
+    }
+
+    @Test
+    fun `done appointment is never upcoming`() {
+        assertFalse(rules.isUpcoming(DONE, inOneHour))
+    }
+
+    @Test
+    fun `booked appointment in the past is past`() {
+        assertFalse(rules.isUpcoming(BOOKED, oneHourAgo))
+    }
+
+    @Test
+    fun `appointment starting exactly now is past`() {
+        assertFalse(rules.isUpcoming(BOOKED, now))
+    }
+
+    // R-05: cancellable = BOOKED and startsAt > now
+
+    @Test
+    fun `booked appointment in the future is cancellable`() {
+        assertTrue(rules.isCancellable(BOOKED, inOneHour))
+    }
+
+    @Test
+    fun `cancelled appointment is not cancellable again`() {
+        assertFalse(rules.isCancellable(CANCELLED, inOneHour))
+    }
+
+    @Test
+    fun `done appointment is not cancellable`() {
+        assertFalse(rules.isCancellable(DONE, inOneHour))
+    }
+
+    @Test
+    fun `booked appointment that already started is not cancellable`() {
+        assertFalse(rules.isCancellable(BOOKED, oneHourAgo))
+    }
+
+    @Test
+    fun `appointment starting exactly now is not cancellable`() {
+        assertFalse(rules.isCancellable(BOOKED, now))
+    }
+
+    // R-08: upcoming ascending, past descending, ties broken by id in the same direction; all is sorted like upcoming
+
+    @Test
+    fun `upcoming is sorted by startsAt then id, ascending`() {
+        val expected = Sort.by(Sort.Order.asc("startsAt"), Sort.Order.asc("id"))
+
+        assertEquals(expected, AppointmentScope.UPCOMING.sort)
+    }
+
+    @Test
+    fun `past is sorted by startsAt then id, descending`() {
+        val expected = Sort.by(Sort.Order.desc("startsAt"), Sort.Order.desc("id"))
+
+        assertEquals(expected, AppointmentScope.PAST.sort)
+    }
+
+    @Test
+    fun `all is sorted like upcoming`() {
+        assertEquals(AppointmentScope.UPCOMING.sort, AppointmentScope.ALL.sort)
+    }
+}

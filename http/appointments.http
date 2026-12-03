@@ -1,0 +1,35 @@
+### All appointments (default scope=all, sorted like upcoming)
+GET http://localhost:8080/api/v1/me/appointments
+
+### Upcoming (R-07): future and not DONE, including cancelled; ascending (R-08)
+GET http://localhost:8080/api/v1/me/appointments?scope=upcoming
+
+### Past (R-07): everything else, including a past BOOKED one; descending (R-08)
+GET http://localhost:8080/api/v1/me/appointments?scope=past
+
+### Scope is case-insensitive
+GET http://localhost:8080/api/v1/me/appointments?scope=UPCOMING
+
+### Unknown scope → 400
+GET http://localhost:8080/api/v1/me/appointments?scope=soon
+
+### Pagination: first page (page=0), 2 appointments per page
+GET http://localhost:8080/api/v1/me/appointments?scope=all&size=2&page=0
+
+### Pagination: second page (page=1), 2 appointments per page (one more SQL query: the count)
+GET http://localhost:8080/api/v1/me/appointments?scope=all&size=2&page=1
+
+### One appointment (details screen)
+GET http://localhost:8080/api/v1/me/appointments/5
+
+### Another patient's appointment (Marko's, id 6) → 404 (R-09)
+GET http://localhost:8080/api/v1/me/appointments/6
+
+### Unknown appointment → 404
+GET http://localhost:8080/api/v1/me/appointments/999
+
+### Known gap, fixed in M12: page=-1 → 500 instead of 400
+GET http://localhost:8080/api/v1/me/appointments?page=-1
+
+### Known gap, fixed in M12: size=0 → 500 instead of 400
+GET http://localhost:8080/api/v1/me/appointments?size=0
