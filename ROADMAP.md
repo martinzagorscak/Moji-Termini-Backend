@@ -73,7 +73,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
 
 ## Phase 3: Errors, validation, writes
 
-### - [ ] M11. Error handling (ProblemDetail)
+### - [x] M11. Error handling (ProblemDetail)
 - **Learn:** `@RestControllerAdvice`, `ProblemDetail` (RFC 9457), a hierarchy of your own exceptions with error codes.
 - **Build:** `DOCTOR_NOT_FOUND`, `APPOINTMENT_NOT_FOUND`, and `INTERNAL_ERROR` without a stack trace. Write a first
   `@WebMvcTest` that checks the error shape.

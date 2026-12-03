@@ -1,0 +1,28 @@
+### Every error uses RFC 9457 Problem Details with `code` and `requestId` (SPEC.md section 6, "Errors").
+
+### Unknown doctor → 404 DOCTOR_NOT_FOUND
+GET http://localhost:8080/api/v1/doctors/999
+
+### Inactive doctor → 404 DOCTOR_NOT_FOUND (looks the same as unknown)
+GET http://localhost:8080/api/v1/doctors/4
+
+### Another patient's appointment (Marko's) → 404 APPOINTMENT_NOT_FOUND (R-09)
+GET http://localhost:8080/api/v1/me/appointments/6
+
+### Date window in the past → 400 VALIDATION_FAILED, detail names the rule
+GET http://localhost:8080/api/v1/doctors?from=2020-01-01
+
+### Wrong parameter type → 400 VALIDATION_FAILED (Spring's own error)
+GET http://localhost:8080/api/v1/doctors/abc
+
+### Unknown enum value → 400 VALIDATION_FAILED (Spring's own error)
+GET http://localhost:8080/api/v1/me/appointments?scope=soon
+
+### Unknown route → 404 NOT_FOUND
+GET http://localhost:8080/api/v1/nepostoji
+
+### Wrong HTTP method → 405 METHOD_NOT_ALLOWED, with an Allow header
+DELETE http://localhost:8080/api/v1/doctors/1
+
+### Unexpected error → 500 INTERNAL_ERROR, generic message only; stack trace in the log. Real 400 comes in M12.
+GET http://localhost:8080/api/v1/me/appointments?page=-1

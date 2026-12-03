@@ -1,7 +1,8 @@
 package com.example.mojiterminibe.doctor.exception
 
-import org.springframework.http.HttpStatus
-import org.springframework.web.bind.annotation.ResponseStatus
+import com.example.mojiterminibe.common.error.ApiException
+import com.example.mojiterminibe.common.error.ErrorCode
 
-@ResponseStatus(HttpStatus.BAD_REQUEST)
-class InvalidDateWindowException(message: String) : RuntimeException(message)
+// The message names the broken rule (e.g. "from must not be before today"), so it goes to `detail`.
+class InvalidDateWindowException(message: String) :
+    ApiException(ErrorCode.VALIDATION_FAILED, message)

@@ -1,7 +1,8 @@
 package com.example.mojiterminibe.doctor.exception
 
-import org.springframework.http.HttpStatus
-import org.springframework.web.bind.annotation.ResponseStatus
+import com.example.mojiterminibe.common.error.ApiException
+import com.example.mojiterminibe.common.error.ErrorCode
 
-@ResponseStatus(HttpStatus.NOT_FOUND)
-class DoctorNotFoundException(id: Long) : RuntimeException("Doctor $id not found")
+// Thrown for unknown and inactive doctors alike: both are "not found" for the client.
+class DoctorNotFoundException(id: Long) :
+    ApiException(ErrorCode.DOCTOR_NOT_FOUND, "Doctor $id was not found.")
