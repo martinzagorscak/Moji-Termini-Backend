@@ -78,7 +78,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
 - **Build:** `DOCTOR_NOT_FOUND`, `APPOINTMENT_NOT_FOUND`, and `INTERNAL_ERROR` without a stack trace. Write a first
   `@WebMvcTest` that checks the error shape.
 
-### - [ ] M12. Validation
+### - [x] M12. Validation
 - **Learn:** Bean Validation (`@NotNull`, `@Size`, `@Positive`), `@Validated` for query params, a custom
   `@NoControlChars` annotation, `FAIL_ON_UNKNOWN_PROPERTIES`, malformed JSON → 400.
 - **Build:** `VALIDATION_FAILED` with an `errors` list, plus validation of `page`, `size`, `scope`, `from` and `to`.

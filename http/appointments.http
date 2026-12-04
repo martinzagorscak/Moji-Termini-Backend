@@ -28,8 +28,14 @@ GET http://localhost:8080/api/v1/me/appointments/6
 ### Unknown appointment → 404
 GET http://localhost:8080/api/v1/me/appointments/999
 
-### Known gap, fixed in M12: page=-1 → 500 instead of 400
+### Negative page → 400 VALIDATION_FAILED, errors: [{field: "page", ...}]
 GET http://localhost:8080/api/v1/me/appointments?page=-1
 
-### Known gap, fixed in M12: size=0 → 500 instead of 400
+### size below 1 → 400, errors: [{field: "size", ...}]
 GET http://localhost:8080/api/v1/me/appointments?size=0
+
+### size above 100 → 400, errors: [{field: "size", ...}]
+GET http://localhost:8080/api/v1/me/appointments?size=101
+
+### size exactly 100 → 200 (the upper limit is allowed)
+GET http://localhost:8080/api/v1/me/appointments?size=100

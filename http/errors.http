@@ -24,5 +24,14 @@ GET http://localhost:8080/api/v1/nepostoji
 ### Wrong HTTP method → 405 METHOD_NOT_ALLOWED, with an Allow header
 DELETE http://localhost:8080/api/v1/doctors/1
 
-### Unexpected error → 500 INTERNAL_ERROR, generic message only; stack trace in the log. Real 400 comes in M12.
+### Invalid query parameter → 400 VALIDATION_FAILED with errors: [{field: "page", ...}]
 GET http://localhost:8080/api/v1/me/appointments?page=-1
+
+### Several invalid parameters → every one is listed in errors
+GET http://localhost:8080/api/v1/me/appointments?page=-1&size=500
+
+### Too long specialty (max 80) → 400, errors: [{field: "specialty", ...}]
+GET http://localhost:8080/api/v1/doctors?specialty=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+### 500 INTERNAL_ERROR can no longer be triggered from here (page=-1 is now a 400).
+### It is covered by DoctorControllerTest: "unexpected error returns a generic 500 without internal details".

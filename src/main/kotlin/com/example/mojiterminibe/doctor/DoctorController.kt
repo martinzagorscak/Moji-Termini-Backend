@@ -2,6 +2,7 @@ package com.example.mojiterminibe.doctor
 
 import com.example.mojiterminibe.doctor.dto.DoctorResponse
 import com.example.mojiterminibe.doctor.dto.FreeSlotResponse
+import jakarta.validation.constraints.Size
 import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -16,7 +17,7 @@ class DoctorController(private val doctorService: DoctorService) {
 
     @GetMapping
     fun getDoctors(
-        @RequestParam specialty: String? = null,
+        @RequestParam @Size(max = 80) specialty: String? = null,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) from: LocalDate? = null,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) to: LocalDate? = null,
     ): List<DoctorResponse> = doctorService.getDoctors(specialty, from, to)

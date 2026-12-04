@@ -3,6 +3,8 @@ package com.example.mojiterminibe.appointment
 import com.example.mojiterminibe.appointment.dto.AppointmentResponse
 import com.example.mojiterminibe.common.PageResponse
 import com.example.mojiterminibe.security.CurrentPatientProvider
+import jakarta.validation.constraints.Max
+import jakarta.validation.constraints.Min
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -19,8 +21,8 @@ class AppointmentController(
     @GetMapping
     fun getAppointments(
         @RequestParam scope: AppointmentScope = AppointmentScope.ALL,
-        @RequestParam page: Int = 0,
-        @RequestParam size: Int = 50,
+        @RequestParam @Min(0) page: Int = 0,
+        @RequestParam @Min(1) @Max(100) size: Int = 50,
     ): PageResponse<AppointmentResponse> =
         appointmentService.getAppointments(currentPatientProvider.get().id, scope, page, size)
 

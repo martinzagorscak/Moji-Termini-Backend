@@ -6,10 +6,13 @@ import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatusCode
 import org.springframework.http.ProblemDetail
 import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.context.request.ServletWebRequest
 import org.springframework.web.context.request.WebRequest
+import org.springframework.web.method.annotation.HandlerMethodValidationException
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler
 import java.net.URI
 
@@ -57,14 +60,35 @@ class GlobalExceptionHandler : ResponseEntityExceptionHandler() {
             in 400..499 -> ErrorCode.VALIDATION_FAILED
             else -> ErrorCode.INTERNAL_ERROR
         }
-        // Spring's own detail ("Method 'DELETE' is not supported.") is safe to keep; fall back to the title.
-        val detail = (body as? ProblemDetail)?.detail ?: code.title
+        val errors = fieldErrors(ex)
+        val detail = when {
+            errors != null -> "Request has invalid fields."
+            // Spring's own detail ("Method 'DELETE' is not supported.") is safe to keep; fall back to the title.
+            else -> (body as? ProblemDetail)?.detail ?: code.title
+        }
         val path = (request as ServletWebRequest).request.requestURI
+
+        val problem = problem(code, statusCode, detail, path)
+        if (errors != null) problem.setProperty("errors", errors)
 
         return ResponseEntity
             .status(statusCode)
             .headers(headers) // keeps e.g. the Allow header on 405
-            .body(problem(code, statusCode, detail, path))
+            .body(problem)
+    }
+
+    // One {field, message} entry per invalid field, as in the spec's validation error example.
+    private fun fieldErrors(ex: Exception): List<FieldError>? = when (ex) {
+        // Constraint on a controller parameter: @Min(0) page, @Max(100) size, @Size(max = 80) specialty
+        is HandlerMethodValidationException -> ex.parameterValidationResults.flatMap { result ->
+            val field = result.methodParameter.parameterName ?: "unknown"
+            result.resolvableErrors.map { FieldError(field, it.defaultMessage ?: INVALID) }
+        }
+        // Constraint on a request body field: @Valid @RequestBody BookAppointmentRequest (M13)
+        is MethodArgumentNotValidException -> ex.bindingResult.fieldErrors.map { FieldError(it.field, it.defaultMessage ?: INVALID) }
+        // Value that cannot be converted to the parameter type: ?scope=soon, /doctors/abc
+        is MethodArgumentTypeMismatchException -> listOf(FieldError(ex.name, "has an invalid value"))
+        else -> null
     }
 
     private fun problem(code: ErrorCode, status: HttpStatusCode, detail: String, path: String): ProblemDetail =
@@ -75,4 +99,8 @@ class GlobalExceptionHandler : ResponseEntityExceptionHandler() {
             setProperty("code", code.name)
             setProperty("requestId", null) // filled by the request-id filter in M21
         }
+
+    private companion object {
+        const val INVALID = "is invalid"
+    }
 }
