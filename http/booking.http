@@ -1,0 +1,90 @@
+### POST /api/v1/me/appointments (M13, rules R-01 … R-04)
+### Run on a FRESH database, top to bottom: the requests depend on each other.
+###   docker compose down -v && docker compose up -d   → start the app (dev profile) → run this file
+### Slot ids after a fresh seed:
+###   1 dr. Babić yesterday (past) · 2, 3 dr. Babić tomorrow · 4 dr. Babić in 70 days · 5 dr. Kovač in 2 days
+###   6 dr. Horvat (inactive) · 7 dr. Kovač in 7 days at 10:00 (same time as Ivana's booking with dr. Babić)
+###   11 dr. Kovač in 5 days: slot of Ivana's CANCELLED appointment, so it is free again (R-06)
+
+### Free slots of dr. Babić before booking: 2 and 3
+GET http://localhost:8080/api/v1/doctors/1/slots
+
+### Book slot 2 → 201, Location header, note trimmed to "Donijeti nalaze EKG-a"
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 2, "note": "  Donijeti nalaze EKG-a  "}
+
+### Free slots of dr. Babić after booking: only 3
+GET http://localhost:8080/api/v1/doctors/1/slots
+
+### The new booking appears in the upcoming list
+GET http://localhost:8080/api/v1/me/appointments?scope=upcoming
+
+### Same slot again → 409 SLOT_TAKEN (R-03)
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 2}
+
+### Unknown slot → 422 SLOT_NOT_OFFERED (R-01)
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 99999}
+
+### Slot of an inactive doctor → 422 DOCTOR_UNAVAILABLE (R-01)
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 6}
+
+### Slot in the past → 422 SLOT_IN_PAST (R-02)
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 1}
+
+### Another doctor at the same time as Ivana's booking → 409 PATIENT_BUSY (R-04)
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 7}
+
+### Slot freed by a cancellation can be booked again → 201 (R-06)
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 11}
+
+### --- Validation (400 VALIDATION_FAILED with errors) ---
+
+### Missing slotId → errors: [{field: "slotId", message: "must not be null"}]
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"note": "Donijeti nalaze"}
+
+### slotId not positive → errors: [{field: "slotId", message: "must be greater than 0"}]
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 0}
+
+### Control character in the note → errors: [{field: "note", ...}]
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId": 3, "note": "Donijeti\u0000nalaze"}
+
+### Unknown property → errors: [{field: "slotID", message: "is not a known field"}]
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotID": 3}
+
+### Malformed JSON → 400, no errors list
+POST http://localhost:8080/api/v1/me/appointments
+Content-Type: application/json
+
+{"slotId":

@@ -26,4 +26,8 @@ interface AppointmentRepository : JpaRepository<Appointment, Long> {
     @EntityGraph(attributePaths = ["doctor", "doctor.clinic", "slot"])
     @Query("select a from Appointment a where a.patient.id = :patientId and (a.startsAt <= :now or a.status = :done)")
     fun findPast(patientId: Long, now: Instant, done: AppointmentStatus, pageable: Pageable): Page<Appointment>
+
+    fun existsBySlotIdAndStatusNot(slotId: Long, status: AppointmentStatus): Boolean
+
+    fun existsByPatientIdAndStartsAtAndStatus(patientId: Long, startsAt: Instant, status: AppointmentStatus): Boolean
 }

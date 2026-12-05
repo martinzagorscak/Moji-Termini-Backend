@@ -15,4 +15,18 @@ class AppointmentRules(private val clock: Clock) {
 
     fun isCancellable(status: AppointmentStatus, startsAt: Instant): Boolean =
         status == AppointmentStatus.BOOKED && startsAt.isAfter(now())
+
+    fun checkBooking(
+        doctorActive: Boolean,
+        slotStartsAt: Instant,
+        slotTaken: Boolean,
+        patientBusy: Boolean
+    ): BookingProblem? =
+        when {
+            !doctorActive -> BookingProblem.DOCTOR_UNAVAILABLE
+            !slotStartsAt.isAfter(now()) -> BookingProblem.SLOT_IN_PAST
+            slotTaken -> BookingProblem.SLOT_TAKEN
+            patientBusy -> BookingProblem.PATIENT_BUSY
+            else -> null
+        }
 }

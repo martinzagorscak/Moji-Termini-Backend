@@ -6,6 +6,7 @@ import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatusCode
 import org.springframework.http.ProblemDetail
 import org.springframework.http.ResponseEntity
+import org.springframework.http.converter.HttpMessageNotReadableException
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
@@ -14,6 +15,7 @@ import org.springframework.web.context.request.WebRequest
 import org.springframework.web.method.annotation.HandlerMethodValidationException
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler
+import tools.jackson.databind.exc.UnrecognizedPropertyException
 import java.net.URI
 
 /**
@@ -88,6 +90,9 @@ class GlobalExceptionHandler : ResponseEntityExceptionHandler() {
         is MethodArgumentNotValidException -> ex.bindingResult.fieldErrors.map { FieldError(it.field, it.defaultMessage ?: INVALID) }
         // Value that cannot be converted to the parameter type: ?scope=soon, /doctors/abc
         is MethodArgumentTypeMismatchException -> listOf(FieldError(ex.name, "has an invalid value"))
+        // Unknown property in the JSON body: {"slotID": 5} (FAIL_ON_UNKNOWN_PROPERTIES = true)
+        is HttpMessageNotReadableException -> (ex.cause as? UnrecognizedPropertyException)
+            ?.let { listOf(FieldError(it.propertyName, "is not a known field")) }
         else -> null
     }
 

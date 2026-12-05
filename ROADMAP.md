@@ -83,7 +83,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
   `@NoControlChars` annotation, `FAIL_ON_UNKNOWN_PROPERTIES`, malformed JSON → 400.
 - **Build:** `VALIDATION_FAILED` with an `errors` list, plus validation of `page`, `size`, `scope`, `from` and `to`.
 
-### - [ ] M13. Booking an appointment (R-01 to R-04)
+### - [x] M13. Booking an appointment (R-01 to R-04)
 - **Learn:** `POST`, `201 Created` + `Location`, rule classes that return a specific problem, partial unique indexes,
   translating `DataIntegrityViolationException` into `SLOT_TAKEN` / `PATIENT_BUSY`.
 - **Build:** `POST /me/appointments` (without idempotency for now), plus unit tests for the rules.

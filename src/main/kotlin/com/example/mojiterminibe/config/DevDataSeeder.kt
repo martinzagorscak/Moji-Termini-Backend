@@ -75,6 +75,8 @@ class DevDataSeeder(
                 Slot(babic, at(today.plusDays(70), 9, 0), "Ordinacija 5"),     // outside the default 60-day window
                 Slot(kovac, at(today.plusDays(2), 10, 0), null),
                 Slot(horvat, at(today.plusDays(3), 9, 0), null),               // inactive doctor
+                // Same time as Ivana's booked appointment with dr. Babić below: booking it gives PATIENT_BUSY (R-04).
+                Slot(kovac, at(today.plusDays(7), 10, 0), null),
             ),
         )
 

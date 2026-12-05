@@ -1,5 +1,6 @@
 package com.example.mojiterminibe.doctor
 
+import com.example.mojiterminibe.appointment.entity.AppointmentStatus
 import com.example.mojiterminibe.doctor.dto.DoctorResponse
 import com.example.mojiterminibe.doctor.dto.FreeSlotResponse
 import com.example.mojiterminibe.doctor.entity.Doctor
@@ -69,6 +70,7 @@ class DoctorService(
                 doctorIds = zoneDoctors.map { requireNotNull(it.id) },
                 after = maxOf(now, window.startIn(zone)),
                 before = window.endExclusiveIn(zone),
+                cancelled = AppointmentStatus.CANCELLED,
             )
         }
     }
