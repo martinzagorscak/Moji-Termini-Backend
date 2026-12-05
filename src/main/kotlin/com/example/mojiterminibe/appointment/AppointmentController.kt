@@ -43,4 +43,8 @@ class AppointmentController(
             .created(URI.create("/api/v1/me/appointments/${appointment.id}"))
             .body(appointment)
     }
+
+    @PostMapping("/{id}/cancel")
+    fun cancel(@PathVariable id: Long): AppointmentResponse =
+        appointmentService.cancel(currentPatientProvider.get().id, id)
 }

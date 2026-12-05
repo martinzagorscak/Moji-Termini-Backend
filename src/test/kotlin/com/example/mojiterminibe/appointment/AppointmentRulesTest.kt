@@ -143,4 +143,32 @@ class AppointmentRulesTest {
         assertEquals(BookingProblem.DOCTOR_UNAVAILABLE, check(doctorActive = false, slotStartsAt = oneHourAgo))
         assertEquals(BookingProblem.SLOT_TAKEN, check(slotTaken = true, patientBusy = true))
     }
+
+    // R-05: only a BOOKED appointment that has not started yet can be cancelled; CANCELLED is idempotent
+
+    @Test
+    fun `booked appointment in the future is cancelled`() {
+        assertEquals(CancelDecision.CANCEL, rules.checkCancel(BOOKED, inOneHour))
+    }
+
+    @Test
+    fun `cancelled appointment is already cancelled, in the future or in the past`() {
+        assertEquals(CancelDecision.ALREADY_CANCELLED, rules.checkCancel(CANCELLED, inOneHour))
+        assertEquals(CancelDecision.ALREADY_CANCELLED, rules.checkCancel(CANCELLED, oneHourAgo))
+    }
+
+    @Test
+    fun `done appointment cannot be cancelled`() {
+        assertEquals(CancelDecision.NOT_CANCELLABLE, rules.checkCancel(DONE, oneHourAgo))
+    }
+
+    @Test
+    fun `booked appointment that already started cannot be cancelled`() {
+        assertEquals(CancelDecision.NOT_CANCELLABLE, rules.checkCancel(BOOKED, oneHourAgo))
+    }
+
+    @Test
+    fun `booked appointment starting exactly now cannot be cancelled`() {
+        assertEquals(CancelDecision.NOT_CANCELLABLE, rules.checkCancel(BOOKED, now))
+    }
 }

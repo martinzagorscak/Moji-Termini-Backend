@@ -2,6 +2,8 @@ package com.example.mojiterminibe.appointment
 
 import com.example.mojiterminibe.appointment.dto.AppointmentResponse
 import com.example.mojiterminibe.appointment.dto.BookAppointmentRequest
+import com.example.mojiterminibe.appointment.exception.AppointmentNotCancellableException
+import com.example.mojiterminibe.appointment.exception.AppointmentNotFoundException
 import com.example.mojiterminibe.appointment.exception.BookingRejectedException
 import com.example.mojiterminibe.appointment.exception.SlotNotOfferedException
 import com.example.mojiterminibe.common.PageResponse
@@ -211,6 +213,45 @@ class AppointmentControllerTest(@Autowired private val mockMvc: MockMvc) {
         book("""{"slotId": 99999}""").andExpect {
             status { isUnprocessableContent() }
             jsonPath("$.code") { value("SLOT_NOT_OFFERED") }
+        }
+    }
+
+    // POST /api/v1/me/appointments/{id}/cancel
+
+    @Test
+    fun `cancelling returns 200 with the cancelled appointment`() {
+        val cancelled = booked.copy(
+            status = "cancelled",
+            cancellable = false,
+            cancelledAt = OffsetDateTime.parse("2026-12-05T11:00:00+01:00"),
+        )
+        given(appointmentService.cancel(patientId, 7)).willReturn(cancelled)
+
+        mockMvc.post("/api/v1/me/appointments/7/cancel").andExpect {
+            status { isOk() }
+            jsonPath("$.status") { value("cancelled") }
+            jsonPath("$.cancellable") { value(false) }
+            jsonPath("$.cancelledAt") { value("2026-12-05T11:00:00+01:00") }
+        }
+    }
+
+    @Test
+    fun `cancelling an unknown or another patient's appointment returns 404`() {
+        given(appointmentService.cancel(patientId, 6)).willThrow(AppointmentNotFoundException(6))
+
+        mockMvc.post("/api/v1/me/appointments/6/cancel").andExpect {
+            status { isNotFound() }
+            jsonPath("$.code") { value("APPOINTMENT_NOT_FOUND") }
+        }
+    }
+
+    @Test
+    fun `cancelling a done or started appointment returns 409`() {
+        given(appointmentService.cancel(patientId, 1)).willThrow(AppointmentNotCancellableException(1))
+
+        mockMvc.post("/api/v1/me/appointments/1/cancel").andExpect {
+            status { isConflict() }
+            jsonPath("$.code") { value("APPOINTMENT_NOT_CANCELLABLE") }
         }
     }
 }

@@ -1,0 +1,39 @@
+### POST /api/v1/me/appointments/{id}/cancel (M14, rules R-05, R-06)
+### Run on a FRESH database, top to bottom: the requests depend on each other.
+###   docker compose down -v && docker compose up -d   → start the app (dev profile) → run this file
+### Ivana's appointments after a fresh seed:
+###   1 DONE (past) · 2 CANCELLED (past) · 3 BOOKED but already started · 4 CANCELLED (future)
+###   5 BOOKED with dr. Babić in 7 days at 10:00 (slot 12) · 6 is Marko's
+
+### Appointment 5 before cancelling: status booked, cancellable true
+GET http://localhost:8080/api/v1/me/appointments/5
+
+### Free slots of dr. Babić before cancelling: slot 12 is NOT offered (it is booked)
+GET http://localhost:8080/api/v1/doctors/1/slots
+
+### Cancel appointment 5 → 200, status cancelled, cancelledAt set, cancellable false
+POST http://localhost:8080/api/v1/me/appointments/5/cancel
+
+### Cancel it again → 200 with the same state: idempotent, safe for the app to retry
+POST http://localhost:8080/api/v1/me/appointments/5/cancel
+
+### Free slots of dr. Babić after cancelling: slot 12 is offered again (R-06)
+GET http://localhost:8080/api/v1/doctors/1/slots
+
+### Appointment that was already cancelled in the future → 200, unchanged
+POST http://localhost:8080/api/v1/me/appointments/4/cancel
+
+### DONE appointment → 409 APPOINTMENT_NOT_CANCELLABLE (R-05)
+POST http://localhost:8080/api/v1/me/appointments/1/cancel
+
+### BOOKED but already started → 409 APPOINTMENT_NOT_CANCELLABLE (R-05)
+POST http://localhost:8080/api/v1/me/appointments/3/cancel
+
+### Marko's appointment → 404 APPOINTMENT_NOT_FOUND (R-09)
+POST http://localhost:8080/api/v1/me/appointments/6/cancel
+
+### Unknown appointment → 404 APPOINTMENT_NOT_FOUND
+POST http://localhost:8080/api/v1/me/appointments/999/cancel
+
+### Wrong HTTP method → 405 (cancel is an action: POST, not GET or DELETE)
+GET http://localhost:8080/api/v1/me/appointments/5/cancel

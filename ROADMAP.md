@@ -88,7 +88,7 @@ Study notes for each module (theory, task, questions and answers) are in [`learn
   translating `DataIntegrityViolationException` into `SLOT_TAKEN` / `PATIENT_BUSY`.
 - **Build:** `POST /me/appointments` (without idempotency for now), plus unit tests for the rules.
 
-### - [ ] M14. Cancelling + optimistic locking (R-05, R-06)
+### - [x] M14. Cancelling + optimistic locking (R-05, R-06)
 - **Learn:** `@Version`, `OptimisticLockingFailureException`, modelling an action as an endpoint (`/cancel`) instead of
   `DELETE`.
 - **Build:** the cancel endpoint, idempotent when the appointment is already cancelled.

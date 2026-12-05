@@ -29,4 +29,10 @@ class AppointmentRules(private val clock: Clock) {
             patientBusy -> BookingProblem.PATIENT_BUSY
             else -> null
         }
+
+    fun checkCancel(status: AppointmentStatus, startsAt: Instant): CancelDecision = when {
+        status == AppointmentStatus.CANCELLED -> CancelDecision.ALREADY_CANCELLED
+        isCancellable(status, startsAt) -> CancelDecision.CANCEL
+        else -> CancelDecision.NOT_CANCELLABLE
+    }
 }
